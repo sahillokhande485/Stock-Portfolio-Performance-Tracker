@@ -1,7 +1,7 @@
-
 __pycache__/
 *.pyc
 .venv/
 venv/
 .env
 .vscode/
+portfolio_report.csv
