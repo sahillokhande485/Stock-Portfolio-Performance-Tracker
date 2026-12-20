@@ -1,84 +1,104 @@
 
+from validation import get_company_details
 from calculations import calculate_stock_performance
 
 
-# 1. Add Stock
 def add_stock(portfolio, ticker, buy_price, current_price, quantity):
 
-    stock = {
-        "ticker": ticker.upper(),
+    portfolio[ticker] = {
         "buy_price": buy_price,
         "current_price": current_price,
         "quantity": quantity
     }
 
-    portfolio.append(stock)
-
-    print(ticker.upper(), "added successfully!")
+    print(f"{ticker} added successfully!")
 
 
-# 2. View Portfolio in Table Format
 def view_portfolio(portfolio):
 
     if not portfolio:
-        print("Portfolio is empty.")
+        print("\nYour portfolio is empty.")
         return
 
-    print("\n" + "=" * 100)
-    print("                         MY STOCK PORTFOLIO")
-    print("=" * 100)
+    print("\n" + "=" * 150)
+    print("MY S&P 500 STOCK PORTFOLIO".center(150))
+    print("=" * 150)
 
     print(
-        f"{'Stock':<10}"
+        f"{'Ticker':<8}"
+        f"{'Company':<28}"
+        f"{'Sector':<25}"
         f"{'Buy Price':>12}"
         f"{'Current':>12}"
-        f"{'Qty':>8}"
+        f"{'Qty':>7}"
         f"{'Investment':>14}"
         f"{'Current Val':>14}"
         f"{'P/L':>12}"
-        f"{'Return %':>10}"
+        f"{'Return %':>11}"
     )
 
-    print("-" * 100)
+    print("-" * 150)
 
-    for stock in portfolio:
+    for ticker, data in portfolio.items():
 
-        result = calculate_stock_performance(
-            stock["buy_price"],
-            stock["current_price"],
-            stock["quantity"]
+        details = get_company_details(ticker) or {}
+
+        company = details.get("company", "Unknown")
+        sector = details.get("sector", "Unknown")
+
+        performance = calculate_stock_performance(
+            data["buy_price"],
+            data["current_price"],
+            data["quantity"]
         )
 
         print(
-            f"{stock['ticker']:<10}"
-            f"{stock['buy_price']:>12.2f}"
-            f"{stock['current_price']:>12.2f}"
-            f"{stock['quantity']:>8}"
-            f"{result['investment']:>14.2f}"
-            f"{result['current_value']:>14.2f}"
-            f"{result['profit_loss']:>12.2f}"
-            f"{result['percentage']:>10.2f}"
+            f"{ticker:<8}"
+            f"{company[:27]:<28}"
+            f"{sector[:24]:<25}"
+            f"{data['buy_price']:>12.2f}"
+            f"{data['current_price']:>12.2f}"
+            f"{data['quantity']:>7}"
+            f"{performance['investment']:>14.2f}"
+            f"{performance['current_value']:>14.2f}"
+            f"{performance['profit_loss']:>12.2f}"
+            f"{performance['percentage']:>11.2f}"
         )
 
-    print("=" * 100)
+    print("=" * 150)
 
 
-# 3. Calculate Portfolio Summary
 def calculate_portfolio_summary(portfolio):
 
     total_investment = 0
     total_current_value = 0
+    sector_summary = {}
 
-    for stock in portfolio:
+    for ticker, data in portfolio.items():
 
-        result = calculate_stock_performance(
-            stock["buy_price"],
-            stock["current_price"],
-            stock["quantity"]
+        performance = calculate_stock_performance(
+            data["buy_price"],
+            data["current_price"],
+            data["quantity"]
         )
 
-        total_investment += result["investment"]
-        total_current_value += result["current_value"]
+        investment = performance["investment"]
+        current_value = performance["current_value"]
+
+        total_investment += investment
+        total_current_value += current_value
+
+        details = get_company_details(ticker) or {}
+        sector = details.get("sector", "Unknown")
+
+        if sector not in sector_summary:
+            sector_summary[sector] = {
+                "investment": 0,
+                "current_value": 0
+            }
+
+        sector_summary[sector]["investment"] += investment
+        sector_summary[sector]["current_value"] += current_value
 
     total_profit_loss = total_current_value - total_investment
 
@@ -93,35 +113,26 @@ def calculate_portfolio_summary(portfolio):
         "total_investment": total_investment,
         "total_current_value": total_current_value,
         "total_profit_loss": total_profit_loss,
-        "overall_percentage": overall_percentage
+        "overall_percentage": overall_percentage,
+        "sector_summary": sector_summary
     }
 
 
-# 4. Delete Stock
 def delete_stock(portfolio, ticker):
 
-    for stock in portfolio:
+    if ticker in portfolio:
+        del portfolio[ticker]
+        print(f"{ticker} deleted successfully!")
+        return True
 
-        if stock["ticker"] == ticker.upper():
-
-            portfolio.remove(stock)
-
-            print(ticker.upper(), "deleted successfully!")
-            return
-
-    print("Stock not found.")
+    return False
 
 
-# 5. Update Stock Price
 def update_stock_price(portfolio, ticker, new_price):
 
-    for stock in portfolio:
+    if ticker in portfolio:
+        portfolio[ticker]["current_price"] = new_price
+        print(f"{ticker} price updated successfully!")
+        return True
 
-        if stock["ticker"] == ticker.upper():
-
-            stock["current_price"] = new_price
-
-            print(ticker.upper(), "price updated successfully!")
-            return
-
-    print("Stock not found.")
+    return False

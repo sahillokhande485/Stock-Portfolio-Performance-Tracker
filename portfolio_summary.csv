@@ -1,0 +1,2 @@
+ticker,company,sector,buy_price,current_price,quantity,investment,current_value,profit_loss,return_percentage
+AAPL,Apple Inc.,Information Technology,200.0,220.0,10,2000.0,2200.0,200.0,10.0

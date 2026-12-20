@@ -1,82 +1,114 @@
 
 import csv
+from pathlib import Path
 
 from calculations import calculate_stock_performance
+from validation import get_company_details
 
-FILE_NAME = "transactions.csv"
-REPORT_FILE = "portfolio_report.csv"
+BASE_DIR = Path(__file__).parent
+
+FILE_NAME = BASE_DIR / "transactions.csv"
+REPORT_FILE = BASE_DIR / "portfolio_summary.csv"
 
 
 def save_portfolio(portfolio):
-    with open(FILE_NAME, "w", newline="") as file:
-        fieldnames = ["ticker", "buy_price", "current_price", "quantity"]
+    """Save portfolio dictionary to CSV."""
+
+    fieldnames = [
+        "ticker",
+        "buy_price",
+        "current_price",
+        "quantity"
+    ]
+
+    with open(FILE_NAME, "w", newline="", encoding="utf-8") as file:
         writer = csv.DictWriter(file, fieldnames=fieldnames)
         writer.writeheader()
-        writer.writerows(portfolio)
+
+        for ticker, data in portfolio.items():
+            writer.writerow({
+                "ticker": ticker,
+                "buy_price": data["buy_price"],
+                "current_price": data["current_price"],
+                "quantity": data["quantity"]
+            })
 
     print("Portfolio saved successfully!")
 
 
 def load_portfolio():
-    portfolio = []
+    """Load saved CSV data into a dictionary."""
+
+    portfolio = {}
 
     try:
-        with open(FILE_NAME, "r", newline="") as file:
+        with open(FILE_NAME, "r", newline="", encoding="utf-8-sig") as file:
             reader = csv.DictReader(file)
 
             for row in reader:
-                stock = {
-                    "ticker": row["ticker"],
+                ticker = row["ticker"].strip().upper()
+
+                portfolio[ticker] = {
                     "buy_price": float(row["buy_price"]),
                     "current_price": float(row["current_price"]),
                     "quantity": int(row["quantity"])
                 }
 
-                portfolio.append(stock)
-
     except FileNotFoundError:
         print("No saved portfolio found. Starting new portfolio.")
+
+    except (ValueError, KeyError) as error:
+        raise ValueError(f"Invalid portfolio CSV data: {error}")
 
     return portfolio
 
 
 def export_portfolio_report(portfolio):
+    """Export detailed portfolio performance report."""
+
     if not portfolio:
         print("Portfolio is empty. Nothing to export.")
         return
 
-    with open(REPORT_FILE, "w", newline="") as file:
-        fieldnames = [
-            "ticker",
-            "buy_price",
-            "current_price",
-            "quantity",
-            "investment",
-            "current_value",
-            "profit_loss",
-            "return_percentage"
-        ]
+    fieldnames = [
+        "ticker",
+        "company",
+        "sector",
+        "buy_price",
+        "current_price",
+        "quantity",
+        "investment",
+        "current_value",
+        "profit_loss",
+        "return_percentage"
+    ]
 
+    with open(REPORT_FILE, "w", newline="", encoding="utf-8") as file:
         writer = csv.DictWriter(file, fieldnames=fieldnames)
         writer.writeheader()
 
-        for stock in portfolio:
+        for ticker, data in portfolio.items():
+
             result = calculate_stock_performance(
-                stock["buy_price"],
-                stock["current_price"],
-                stock["quantity"]
+                data["buy_price"],
+                data["current_price"],
+                data["quantity"]
             )
 
+            details = get_company_details(ticker) or {}
+
             writer.writerow({
-                "ticker": stock["ticker"],
-                "buy_price": stock["buy_price"],
-                "current_price": stock["current_price"],
-                "quantity": stock["quantity"],
+                "ticker": ticker,
+                "company": details.get("company", "Unknown"),
+                "sector": details.get("sector", "Unknown"),
+                "buy_price": data["buy_price"],
+                "current_price": data["current_price"],
+                "quantity": data["quantity"],
                 "investment": result["investment"],
                 "current_value": result["current_value"],
                 "profit_loss": result["profit_loss"],
                 "return_percentage": round(result["percentage"], 2)
             })
 
-    print("Portfolio report exported successfully!")
-    print("File created:", REPORT_FILE)
+    print("\nPortfolio report exported successfully!")
+    print("File created:", REPORT_FILE.name)
