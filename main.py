@@ -1,5 +1,9 @@
 
-from csv_handler import save_portfolio, load_portfolio
+from csv_handler import (
+    save_portfolio,
+    load_portfolio,
+    export_portfolio_report
+)
 
 from portfolio import (
     add_stock,
@@ -29,6 +33,7 @@ while True:
     print("4. Exit")
     print("5. Delete Stock")
     print("6. Update Stock Price")
+    print("7. Export Portfolio Report")
 
     choice = input("Enter your choice: ")
 
@@ -68,9 +73,9 @@ while True:
         summary = calculate_portfolio_summary(portfolio)
 
         print("\n===== PORTFOLIO SUMMARY =====")
-        print("Total Investment:", summary["total_investment"])
-        print("Current Value:", summary["total_current_value"])
-        print("Profit/Loss:", summary["total_profit_loss"])
+        print("Total Investment:", round(summary["total_investment"], 2))
+        print("Current Value:", round(summary["total_current_value"], 2))
+        print("Profit/Loss:", round(summary["total_profit_loss"], 2))
         print("Return:", round(summary["overall_percentage"], 2), "%")
 
 
@@ -121,6 +126,12 @@ while True:
 
         except ValueError as error:
             print("Error:", error)
+
+
+    # 7. Export Portfolio Report
+    elif choice == "7":
+
+        export_portfolio_report(portfolio)
 
 
     # Invalid Choice
