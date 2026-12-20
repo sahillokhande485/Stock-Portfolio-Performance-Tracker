@@ -2,7 +2,7 @@
 import csv
 from pathlib import Path
 
-CSV_FILE = Path(__file__).parent / "sp500_stocks.csv"
+CSV_FILE = Path(__file__).parent / "constituents.csv"
 
 
 def load_stock_data():
