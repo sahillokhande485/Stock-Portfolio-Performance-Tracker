@@ -1,34 +1,71 @@
-# Stock Portfolio Performance Tracker
+# 📊 Stock Portfolio Performance Tracker
 
-A Python-based console application that helps users manage stock portfolio records and track investment performance. The application calculates investment value, current portfolio value, profit/loss, and return percentage.
+A Python-based console application developed to manage stock portfolio records and calculate investment performance, including total investment, current value, profit/loss, and return percentage.
 
-## Project Overview
+---
 
-The Stock Portfolio Performance Tracker is developed using Python. It allows users to add, view, update, and delete stock records. It also provides a portfolio summary and exports calculated performance reports into CSV files.
+## 📌 Project Overview
 
-**Note:** Stock prices are entered manually. Live stock market data is not currently supported.
+The **Stock Portfolio Performance Tracker** is a Python application that helps users maintain and monitor their stock investments.
 
-## Features
+Users can add stock details, view portfolio performance, update current stock prices, delete stock records, calculate overall portfolio summaries, and export reports into CSV format.
+
+**Note:** Stock prices are entered manually. Live stock market price integration is not currently supported.
+
+---
+
+## ✨ Features
 
 - **Add Stock:** Add stock ticker, buying price, current price, and quantity.
-- **View Portfolio:** Display all stock records in a formatted table.
+- **View Portfolio:** Display stock records in a formatted table.
 - **Portfolio Summary:** Calculate total investment, current value, profit/loss, and overall return.
-- **Delete Stock:** Remove a stock from the portfolio.
+- **Delete Stock:** Remove stock records from the portfolio.
 - **Update Stock Price:** Update the current price of an existing stock.
-- **CSV Data Storage:** Automatically save and load portfolio records.
-- **Export Portfolio Report:** Export calculated stock performance into a CSV report.
-- **Input Validation:** Validate ticker, price, and quantity inputs.
+- **Automatic Data Storage:** Save portfolio data automatically using CSV files.
+- **Load Saved Data:** Restore previously saved portfolio records when restarting the application.
+- **Export Portfolio Report:** Generate a separate CSV report containing calculated stock performance.
+- **Input Validation:** Validate stock ticker, price, and quantity inputs.
 
-## Technologies Used
+---
 
-- Python
-- CSV Module
-- Git and GitHub
+## 🖥️ Project Screenshots
 
-## Project Structure
+### 1. Main Menu
+![Main Menu](screenshots/main-menu.png)
+
+### 2. View Portfolio
+![Portfolio Table](screenshots/portfolio.png)
+
+### 3. Portfolio Summary
+![Portfolio Summary](screenshots/summary.png)
+
+### 4. Exported CSV Report
+![CSV Report](screenshots/report.png)
+
+---
+
+## 🛠️ Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| Python | Application development |
+| CSV Module | Data storage and report generation |
+| Git | Version control |
+| GitHub | Source code hosting |
+| VS Code | Code editor |
+
+---
+
+## 📁 Project Structure
 
 ```text
 Stock-Portfolio-Tracker/
+│
+├── screenshots/
+│   ├── main-menu.png
+│   ├── portfolio.png
+│   ├── summary.png
+│   └── report.png
 │
 ├── main.py
 ├── portfolio.py
@@ -40,73 +77,147 @@ Stock-Portfolio-Tracker/
 └── .gitignore
 ```
 
-The generated `portfolio_report.csv` is ignored by Git.
+**File descriptions:**
 
-## How to Run the Project
+| File | Description |
+|---|---|
+| `main.py` | Main application and menu |
+| `portfolio.py` | Portfolio management functions |
+| `calculations.py` | Investment and performance calculations |
+| `validation.py` | Input validation |
+| `csv_handler.py` | CSV saving, loading and report export |
+| `transactions.csv` | Stores portfolio records |
+| `README.md` | Project documentation |
+| `screenshots/` | Application screenshots |
 
-### 1. Clone the repository
+---
+
+## ⚙️ Installation and Execution
+
+### Prerequisites
+
+- Python 3.x
+- Visual Studio Code or any Python-supported editor
+- Git (optional, for cloning the repository)
+
+### Step 1: Clone the Repository
 
 ```bash
 git clone https://github.com/sahillokhande485/Stock-Portfolio-Performance-Tracker.git
 ```
 
-### 2. Open the project folder
+### Step 2: Open the Project Folder
 
 ```bash
 cd Stock-Portfolio-Performance-Tracker
 ```
 
-### 3. Run the application
+### Step 3: Run the Application
 
 ```bash
 python main.py
 ```
 
-## Calculation Formulas
+---
 
-**1. Total Investment**
+## 📋 Application Menu
+
+The application provides the following options:
+
+```text
+===== STOCK PORTFOLIO TRACKER =====
+
+1. Add Stock
+2. View Portfolio
+3. Portfolio Summary
+4. Exit
+5. Delete Stock
+6. Update Stock Price
+7. Export Portfolio Report
+```
+
+---
+
+## 🧮 Calculation Formulas
+
+### 1. Total Investment
 
 Investment = Buying Price × Quantity
 
-**2. Current Value**
+### 2. Current Value
 
 Current Value = Current Price × Quantity
 
-**3. Profit or Loss**
+### 3. Profit or Loss
 
 Profit/Loss = Current Value − Investment
 
-**4. Return Percentage**
+### 4. Return Percentage
 
 Return % = (Profit/Loss ÷ Investment) × 100
 
-## Data Storage
+---
 
-The application uses CSV files:
+## 📂 Data Storage and Export
 
-- `transactions.csv` stores stock portfolio records.
-- `portfolio_report.csv` stores calculated performance reports.
+The project uses CSV files for storing and exporting portfolio information.
 
-## Future Enhancements
+**1. transactions.csv**
+
+Stores:
+- Stock ticker
+- Buying price
+- Current price
+- Quantity
+
+**2. portfolio_report.csv**
+
+Stores:
+- Stock ticker
+- Buying price
+- Current price
+- Quantity
+- Total investment
+- Current value
+- Profit/loss
+- Return percentage
+
+The portfolio report is generated when the user selects the export option.
+
+---
+
+## 🚀 Future Enhancements
 
 - Live stock market price integration.
-- Graphical user interface.
-- Portfolio performance charts.
-- Database integration.
-- Improved reporting and analytics.
+- Graphical User Interface (GUI).
+- Portfolio performance charts and graphs.
+- Database integration using SQLite or MySQL.
+- Advanced investment analytics.
+- PDF report generation.
 
-## Internship Information
+---
 
-**Internship:** DATHEON Python Internship  
-**Task:** Task 2 – Stock Portfolio Performance Tracker  
-**Language:** Python
+## 🎓 Internship Information
 
-## Author
+| Details | Information |
+|---|---|
+| Internship | DATHEON Python Internship |
+| Task Number | Task 2 |
+| Project Title | Stock Portfolio Performance Tracker |
+| Programming Language | Python |
+| Project Type | Console-Based Application |
+
+---
+
+## 👨‍💻 Author
 
 **Sahil Lokhande**
 
-GitHub: https://github.com/sahillokhande485
+GitHub: [sahillokhande485](https://github.com/sahillokhande485)
+
+Project Repository: [Stock Portfolio Performance Tracker](https://github.com/sahillokhande485/Stock-Portfolio-Performance-Tracker)
 
 ---
 
 *Developed as part of the DATHEON Python Internship.*
+
